@@ -113,7 +113,7 @@ def svg(vb, body, label, bg=True):
 
 # ---- flat view of the adapter's camera side, traced from a photo ----
 def flat(line_col=INK, red=RED, fill=CARD):
-    k = f'stroke="{line_col}" stroke-width="2.4" fill="none"'
+    k = f'stroke="{line_col}" stroke-width="1.5" fill="none"'
     r = lambda x, y, X, Y, rx=0, f="none", sw=2.4: f'<rect x="{x}" y="{y}" width="{X-x}" height="{Y-y}" rx="{rx}" fill="{f}" stroke="{line_col}" stroke-width="{sw}"/>'
     g = ""
     for a, b in ((107, 291), (475, 661)):
@@ -123,10 +123,10 @@ def flat(line_col=INK, red=RED, fill=CARD):
     for q in ((264, 138, 760, 626), (271, 143, 753, 619), (290, 158, 742, 610)): g += r(*q, sw=1.5)
     for i, q in enumerate(((305, 237, 721, 531), (310, 240, 717, 527), (315, 244, 712, 523))): g += r(*q, sw=1.3)
     g += r(320, 247, 707, 519, f=PAPER)
-    for x, y in ((353, 204), (671, 204), (355, 560), (678, 560)): g += f'<circle cx="{x}" cy="{y}" r="13" {k} stroke-width="1.5"/>'
+    for x, y in ((353, 204), (671, 204), (355, 560), (678, 560)): g += f'<circle cx="{x}" cy="{y}" r="13" {k}/>'
     for x, y in ((408, 184), (436, 184), (408, 582), (437, 582)): g += f'<circle cx="{x}" cy="{y}" r="3.4" fill="{line_col}"/>'
     for x in (213, 784): g += r(x, 302, x + 29, 467, 14.5, fill)
-    for x, y in ((228, 316), (228, 453), (799, 314), (799, 450)): g += f'<circle cx="{x}" cy="{y}" r="5" {k} stroke-width="1.5"/>'
+    for x, y in ((228, 316), (228, 453), (799, 314), (799, 450)): g += f'<circle cx="{x}" cy="{y}" r="5" {k}/>'
     for x, X in ((205, 230), (795, 820)):
         for y, Y in ((325, 374), (394, 443)): g += r(x, y, X, Y, 3, red)
     return f'<g transform="rotate(180 512.5 384)">{g}</g>'
