@@ -1,0 +1,11 @@
+partdown 3
+part "Light seal felt" {
+  material "Felt" (density: 250 kg/m3)
+  color "#3a3836"
+  made by cut
+  param length = 86 mm in 50..100 mm "Length"
+  param strip_w = 8 mm in 2..10 mm "Width"
+  sketch plan on xy { outline = rect(length, strip_w) }
+  felt = extrude(plan, 0.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

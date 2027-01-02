@@ -1,0 +1,13 @@
+partdown 3
+part "Button" {
+  material "ABS"
+  color "#3a3a3e"
+  made by injection_mold
+  or made by print, material "PETG"
+  // rough: height from video.
+  param proud = 4.2 mm in 2.5..5.5 mm "Height above the mount rails"
+  sketch plan on xy { outline = rect(4.3 mm, 9.2 mm, corner: 0.8 mm) }
+  key = extrude(plan, 3.4 mm + proud)
+  soft = fillet(edges(key.top, key.sides), 0.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

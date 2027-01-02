@@ -1,0 +1,29 @@
+partdown 3
+part "Locking plate" {
+  material "304 stainless"
+  color "#c9c7c0"
+  made by laser then bend
+  or made by stamp then bend
+
+  param thick = 1 mm in 0.6..1.5 mm "Thickness"
+  // rough: video shows the hooks reach 5 to 7 above the seat side of the plate.
+  param hook_h = 5.5 mm in 3..7 mm "Hook height"
+
+  // Drawn in the open position, for the upper bar. The two teeth hold the film back.
+  sketch plan on xy {
+    blank = polygon([[-58.8 mm, 49 mm], [-56 mm, 49 mm], [-49 mm, 41.2 mm], [-28.5 mm, 41.2 mm], [-22.5 mm, 47.3 mm], [11 mm, 47.3 mm], [17.2 mm, 41.2 mm], [37.5 mm, 41.2 mm], [43.5 mm, 47.4 mm], [44 mm, 47.9 mm], [45.3 mm, 47.9 mm], [45.3 mm, 55 mm], [-58.8 mm, 55 mm]])
+    // rough: most of each slot is hidden under the strap.
+    slot_w = slot(from: [-29.9 mm, 48.2 mm], to: [-30.9 mm, 51.6 mm], width: 3.3 mm)
+    slot_e = slot(from: [31.6 mm, 48.2 mm], to: [30.6 mm, 51.6 mm], width: 3.3 mm)
+    outline = blank - slot_w - slot_e
+  }
+  sheet = extrude(plan, thick)
+  // Finger hooks at both ends.
+  sketch hook_plan on xy {
+    hook_w = rect(1 mm, 6 mm, center: [-58.3 mm, 52 mm])
+    hook_e = rect(1 mm, 7.1 mm, center: [44.8 mm, 51.45 mm])
+  }
+  hooks = extrude(hook_plan, hook_h)
+  hook_round = fillet(edges(hooks.end, hooks.sides, convex), 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1 mm / 3.54 mm, -3.4 mm / 3.54 mm, 0], x: [0, 0, 1])
+}

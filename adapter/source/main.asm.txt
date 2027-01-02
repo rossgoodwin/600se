@@ -1,0 +1,48 @@
+partdown 3
+assembly "Polaroid 600 SE G adapter" {
+  // Top is the film-back side, with z = 0 on its seat. Bottom faces the camera.
+  use body = part("body.part")
+  use felt_n = part("felt_strip.part")
+  use felt_s = part("felt_strip.part")
+  use felt_w = part("felt_strip.part", length: 78 mm, strip_w: 2.3 mm)
+  use rail_a = part("mount_rail.part")
+  use rail_b = part("mount_rail.part")
+  use rail_c = part("mount_rail.part", mirror: xz)
+  use rail_d = part("mount_rail.part", mirror: xz)
+  use button_a = part("button.part")
+  use button_b = part("button.part")
+  use button_c = part("button.part")
+  use button_d = part("button.part")
+  use plate_n = part("lock_plate.part")
+  use plate_s = part("lock_plate.part")
+  use strap_n = part("strap.part")
+  use strap_s = part("strap.part")
+  use screws_n = part("strap_screw.part", copies: 2)
+  use screws_s = part("strap_screw.part", copies: 2)
+  use catch_n = part("catch.part")
+  use catch_s = part("catch.part", mirror: xz)
+
+  joint fn = fixed(body.felt_n, felt_n.base, same_way: true)
+  joint fs = fixed(body.felt_s, felt_s.base, same_way: true)
+  joint fw = fixed(body.felt_w, felt_w.base, same_way: true)
+  joint ra = fixed(body.rails_a, rail_a.face, same_way: true)
+  joint rb = fixed(body.rails_b, rail_b.face, same_way: true)
+  joint rc = fixed(body.rails_c, rail_c.face, same_way: true)
+  joint rd = fixed(body.rails_d, rail_d.face, same_way: true)
+  joint ba = fixed(body.button_a, button_a.base, same_way: true)
+  joint bb = fixed(body.button_b, button_b.base, same_way: true)
+  joint bc = fixed(body.button_c, button_c.base, same_way: true)
+  joint bd = fixed(body.button_d, button_d.base, same_way: true)
+  // Both plates are drawn open at 0 and hold the film back at 3.5.
+  joint lock_n = prismatic(body.slide_n, plate_n.seat, same_way: true, limit: 0..3.5 mm, at: 0 mm)
+  joint lock_s = prismatic(body.slide_s, plate_s.seat, same_way: true, limit: 0..3.5 mm, at: 3.5 mm)
+  joint sn = fixed(body.bed, strap_n.base, same_way: true)
+  joint ss = fixed(body.bed_turned, strap_s.base, same_way: true)
+  joint scn = fixed(strap_n.screws, screws_n.under, same_way: true)
+  joint scs = fixed(strap_s.screws, screws_s.under, same_way: true)
+  joint cn = fixed(body.catch_n, catch_n.base, same_way: true)
+  joint cs = fixed(body.catch_n, catch_s.base, same_way: true)
+
+  pose both_open = [lock_n: 0 mm, lock_s: 0 mm]
+  pose both_locked = [lock_n: 3.5 mm, lock_s: 3.5 mm]
+}

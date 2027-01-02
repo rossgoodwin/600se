@@ -1,0 +1,14 @@
+partdown 3
+part "Mount rail" {
+  material "304 stainless"
+  color "#b9b7b2"
+  made by machine
+  or made by laser
+  param thick = 1 mm in 0.5..2 mm "Thickness"
+  param rail_w = 6.9 mm in 6..8 mm "Width"
+  param rail_l = 38.3 mm in 36..40 mm "Length"
+  // Bare metal that the camera's latch slides on. One corner follows the body.
+  sketch plan on xy { outline = rect(rail_w, rail_l, corner: [0.3 mm, 5 mm, 0.3 mm, 0.3 mm]) }
+  rail = extrude(plan, thick, down: true)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

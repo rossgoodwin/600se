@@ -1,0 +1,15 @@
+partdown 3
+part "Strap screw" {
+  material "360 brass"
+  color "#cfcbbf"
+  bought
+  designation "Shoulder screw, slotted, 5.2 mm head"
+  sketch head_plan on xy { head = circle(d: 5.2 mm) }
+  head = extrude(head_plan, 1.6 mm)
+  rim = fillet(edges(head.top, head.sides), 0.4 mm)
+  sketch cut_plan on head.top { slit = rect(6 mm, 0.7 mm, turn: 70 deg) }
+  slit = cut(cut_plan, depth: 0.7 mm)
+  sketch shank_plan on xy { shank = circle(d: 2.9 mm) }
+  shank = extrude(shank_plan, 6 mm, down: true)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
