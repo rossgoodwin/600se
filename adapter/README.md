@@ -1,6 +1,6 @@
 # G adapter: first 3D model
 
-A model of the original adapter, measured from five photos with rulers and one video. **Nobody has printed it or put it on a camera yet.** Use it to check sizes, not to shoot film.
+A model of the original adapter, measured from five photos with rulers and one video. **I haven't printed it or put it on a camera yet.** I'll update this page once I have. Until then I make no claims about it: the fit and the focus may both be off.
 
 ![Four views of the model](renders/views.png)
 
@@ -11,11 +11,24 @@ A model of the original adapter, measured from five photos with rulers and one v
 | `step/` | CAD files: the whole adapter, and each main part |
 | `stl/` | Mesh files of the main parts, in mm |
 | `source/` | The model's source, with its main sizes as named parameters |
-| `generate/` | The script that writes the files in `source/` |
+| `generate/` | The scripts that write the source, the mirrored parts and the ZIP |
 | `renders/` | Pictures of the model |
 | `measure/` | The scripts that took the measurements |
 
-The adapter has two locking plates, two straps, two spring catches, four mount rails and four buttons. The plate and the catch files are for the upper bar. The lower bar takes their mirror images, and so do two of the four rails.
+[Download it all as a ZIP.](600se-g-adapter-v0.1.zip)
+
+## Parts for one adapter
+
+| File in `stl/` | How many |
+| --- | --- |
+| `body.stl` | 1 |
+| `lock-plate.stl` and `lock-plate-mirrored.stl` | 1 of each |
+| `strap.stl` and `strap-mirrored.stl` | 1 of each |
+| `catch.stl` and `catch-mirrored.stl` | 1 of each |
+| `mount-rail.stl` and `mount-rail-mirrored.stl` | 2 of each |
+| `button.stl` | 4 |
+
+You'd also need 4 strap screws, 9 small screws, and felt for three strips. The model has sizes for those, but the screw sizes are guesses.
 
 ## The depth that matters
 

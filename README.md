@@ -1,6 +1,6 @@
 # 600SE
 
-**Future-proofing the Polaroid 600 SE.** This repo will hold free print files for the rare adapter that lets the camera shoot 120 film.
+**Future-proofing the Polaroid 600 SE.** This repo holds free print files for the rare adapter that lets the camera shoot 120 film.
 
 **Website:** [rossgoodwin.com/600se](https://rossgoodwin.com/600se/)
 
@@ -8,11 +8,18 @@
 
 ## Status
 
-**There are no print files yet.** I'll post the first version as soon as I can scan the adapter.
+**Version 0.1 is here: [download the files](https://rossgoodwin.com/600se/adapter/600se-g-adapter-v0.1.zip)**, or browse [`adapter/`](adapter/).
+
+> [!WARNING]
+> I haven't printed it yet. I'll update this page once I've printed it and tested it. Until then I make no claims about it.
+
+| Film back side | Camera side |
+| --- | --- |
+| ![The model from the film back side](img/model-back.svg) | ![The model from the camera side](img/model-front.svg) |
 
 | Version | Released | What changed | Tested with |
 | --- | --- | --- | --- |
-| None yet | | | |
+| 0.1 | 2027-01-01 | First model, measured from photos and video | Nothing yet |
 
 ## Why
 
@@ -34,12 +41,12 @@ I know of two adapters made for shooting 120 on the 600 SE. One takes Mamiya Pre
 4. **Rails.** Bare metal strips along both sides.
 
 > [!WARNING]
-> These diagrams come from a photo, before any measuring. Please don't make a part from them.
+> This diagram came from a photo, before any measuring. To make a part, use the files in [`adapter/`](adapter/).
 
 ## The plan
 
-1. Scan the original adapter.
-2. Post a first print file here, free to download.
+1. Measure the original adapter. Done, from photos and video.
+2. Post a first version here, free to download. Done.
 3. Print it, put it on the camera, and shoot film through it.
 4. Fix what doesn't fit and release a new version.
 
@@ -48,9 +55,10 @@ I'll repeat the last two steps, so the files will get more accurate over time. E
 ## In this repo
 
 - `index.html`: the website, served with GitHub Pages
+- `adapter/`: the model, the print files, and every size with its margin of error
 - `img/`: the diagrams
 - `diagrams/make_diagrams.py`: draws the diagrams (Python 3, nothing to install)
 
-I haven't picked a license yet. It will arrive with the first print file.
+Print the files and change whatever you like. I haven't picked a formal license yet.
 
 This is an independent project, with no connection to Polaroid or Mamiya.

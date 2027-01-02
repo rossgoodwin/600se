@@ -38,6 +38,10 @@ p{margin:0 0 14px;max-width:40em}
 .card{background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:4px;padding:22px}
 .state{margin-top:36px}
 .state p{margin:0}.state p+p{margin-top:8px}
+.get{display:inline-block;margin:8px 0 6px;padding:12px 18px;border-radius:4px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}.get:hover{background:var(--dark);color:#fff}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 24px}
+.views figure{margin:0}.views img{display:block;width:100%;height:auto}.views figcaption{margin-top:8px;text-align:center;color:var(--soft);font-size:.88rem}
+.files{margin:0 0 14px;padding:0 0 0 1.2em;max-width:38em}.files li{padding:0 0 8px}
 .pair{display:grid;gap:28px;align-items:center}
 .keys{margin:0;padding:0;list-style:none}
 .keys li{position:relative;padding:0 0 16px 42px}
@@ -59,8 +63,9 @@ footer a{display:inline-block;padding:6px 14px 6px 0}
     <h1>600SE</h1>
     <p class="lead">I want to future-proof the Polaroid 600 SE by putting the rare adapter that lets it shoot 120 film within everyone's reach.</p>
     <div class="card state">
-      <p><b>The print files are on their way.</b></p>
-      <p>I'll post the first version here as soon as I can scan the adapter.</p>
+      <p><b>The first G adapter files are here.</b></p>
+      <p><a class="get" href="adapter/600se-g-adapter-v0.1.zip" download>Download version 0.1</a></p>
+      <p><b>I haven't printed it yet.</b> I'll update this site once I've printed it and tested it.</p>
     </div>
   </div>
   <div class="rig">
@@ -95,14 +100,35 @@ footer a{display:inline-block;padding:6px 14px 6px 0}
       </ul>
     </div>
   </div>
-  <p class="note" style="margin-top:22px">These diagrams come from a photo, before any measuring. Please don't make a part from them.</p>
+  <p class="note" style="margin-top:22px">This diagram came from a photo, before any measuring. To make a part, use the files below.</p>
+</section>
+
+<section id="files">
+  <h2>Version 0.1</h2>
+  <div class="pair">
+    <div class="views">
+      <figure><img src="img/model-back.svg" width="355" height="507" alt="Line drawing of the model from the film back side, with two sliding locking plates."><figcaption>Film back side</figcaption></figure>
+      <figure><img src="img/model-front.svg" width="355" height="507" alt="Line drawing of the model from the camera side, with the stepped rim and four buttons."><figcaption>Camera side</figcaption></figure>
+    </div>
+    <div>
+      <p>I photographed my adapter next to rulers, filmed both sides, and had a model made from that. Take the files, print them, and change whatever you like. I make no claims about them.</p>
+      <p><b>I haven't printed this version or put it on a camera.</b> If you get there first, here's what to know:</p>
+      <ul class="files">
+        <li><b>Focus may be off.</b> The depth from camera to film back is 6.1 mm in the model, and it could be wrong by 0.8 mm either way.</li>
+        <li><b>The fit may be off.</b> Most sizes should be within about 1 mm.</li>
+        <li><b>Some of it is guesswork,</b> including the screws, the thickness of the sliding plates, and what sits behind the buttons.</li>
+        <li><b>One wall is very thin.</b> It's 0.35 mm, behind the screws in the ears, and some printers will skip it.</li>
+      </ul>
+      <p>The download has STL files for printing and STEP files for editing. <a href="https://github.com/rossgoodwin/600se/tree/main/adapter">See every size and the parts list on GitHub.</a></p>
+    </div>
+  </div>
 </section>
 
 <section>
   <h2>The plan</h2>
   <ol class="plan">
-    <li>Scan the original adapter.</li>
-    <li>Post a first print file here, free to download.</li>
+    <li>Measure the original adapter. Done, from photos and video.</li>
+    <li>Post a first version here, free to download. Done.</li>
     <li>Print it, put it on the camera, and shoot film through it.</li>
     <li>Fix what doesn't fit and release a new version.</li>
   </ol>
