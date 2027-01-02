@@ -84,3 +84,5 @@ The original has a small bump along each ledge near the middle, which this model
 ## How it was checked
 
 The model's outlines were drawn back over the photos and video frames. On the camera side they land within about 0.5 mm. On the film-back side most land within about 1 mm, and up to 2 mm at the side bars and straps. The parts don't collide anywhere in the locking plates' travel.
+
+The body's thinnest wall is 0.35 mm, behind the ear screws. A filament printer may not fill it.
