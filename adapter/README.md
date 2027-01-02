@@ -11,6 +11,7 @@ A model of the original adapter, measured from five photos with rulers and one v
 | `step/` | CAD files: the whole adapter, and each main part |
 | `stl/` | Mesh files of the main parts, in mm |
 | `source/` | The model's source, with its main sizes as named parameters |
+| `generate/` | The script that writes the files in `source/` |
 | `renders/` | Pictures of the model |
 | `measure/` | The scripts that took the measurements |
 
