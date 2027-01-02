@@ -21,7 +21,7 @@ assembly "Polaroid 600 SE G adapter" {
   use screws_s = part("strap_screw.part", copies: 2)
   use catch_n = part("catch.part")
   use catch_s = part("catch.part", mirror: xz)
-  use end_screws = part("small_screw.part", copies: 3)
+  use end_screws = part("small_screw.part", copies: 3, head_d: 2.5 mm)
   use ear_screws = part("small_screw.part", copies: 2, shank_d: 2.5 mm, head_d: 5.2 mm, length: 3 mm)
   use catch_screws_n = part("small_screw.part", copies: 2, head_d: 2.6 mm)
   use catch_screws_s = part("small_screw.part", copies: 2, head_d: 2.6 mm)
