@@ -73,7 +73,7 @@ part "Body" {
   // Raised end rail that stops the film back.
   sketch end_plan on xy(-1 mm) { rail = rect(3.4 mm, 2 * ledge_y - 2 mm, center: [-length / 2 + 1.7 mm, 0]) }
   end_rail = extrude(end_plan, rail_h + 1 mm)
-  end_rail_screws = hole(end_rail.top, at: [[-58 mm, 35.7 mm], [-58 mm, -0.2 mm], [-58 mm, -35 mm]], d: 1.7 mm, depth: 4 mm, countersink_d: 2.9 mm)
+  end_rail_screws = hole(end_rail.top, at: [[-57.5 mm, 35.7 mm], [-57.5 mm, -0.2 mm], [-57.5 mm, -35 mm]], d: 1.7 mm, depth: 4 mm, countersink_d: 2.9 mm)
 
   // Recess on the camera side, in two steps.
   sketch step_plan on xy(cam) { step = rect(100 mm, 99.8 mm, corner: 0.6 mm) }
