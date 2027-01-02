@@ -14,13 +14,17 @@ assembly "Polaroid 600 SE G adapter" {
   use button_c = part("button.part")
   use button_d = part("button.part")
   use plate_n = part("lock_plate.part")
-  use plate_s = part("lock_plate.part")
+  use plate_s = part("lock_plate.part", mirror: xz)
   use strap_n = part("strap.part")
-  use strap_s = part("strap.part")
+  use strap_s = part("strap.part", mirror: xz)
   use screws_n = part("strap_screw.part", copies: 2)
   use screws_s = part("strap_screw.part", copies: 2)
   use catch_n = part("catch.part")
   use catch_s = part("catch.part", mirror: xz)
+  use end_screws = part("small_screw.part", copies: 3)
+  use ear_screws = part("small_screw.part", copies: 2, shank_d: 2.5 mm, head_d: 5.2 mm, length: 3 mm)
+  use catch_screws_n = part("small_screw.part", copies: 2, head_d: 2.6 mm)
+  use catch_screws_s = part("small_screw.part", copies: 2, head_d: 2.6 mm)
 
   joint fn = fixed(body.felt_n, felt_n.base, same_way: true)
   joint fs = fixed(body.felt_s, felt_s.base, same_way: true)
@@ -33,16 +37,20 @@ assembly "Polaroid 600 SE G adapter" {
   joint bb = fixed(body.button_b, button_b.base, same_way: true)
   joint bc = fixed(body.button_c, button_c.base, same_way: true)
   joint bd = fixed(body.button_d, button_d.base, same_way: true)
-  // Both plates are drawn open at 0 and hold the film back at 3.5.
-  joint lock_n = prismatic(body.slide_n, plate_n.seat, same_way: true, limit: 0..3.5 mm, at: 0 mm)
-  joint lock_s = prismatic(body.slide_s, plate_s.seat, same_way: true, limit: 0..3.5 mm, at: 3.5 mm)
+  // Both plates are drawn open at 0 and hold the film back at 12.95.
+  joint es = fixed(body.end_screws, end_screws.top, same_way: true)
+  joint ears = fixed(body.ear_seats, ear_screws.top, same_way: true)
+  joint csn = fixed(catch_n.screws, catch_screws_n.top, same_way: true)
+  joint css = fixed(catch_s.screws, catch_screws_s.top, same_way: true)
+  joint lock_n = prismatic(body.slide_n, plate_n.seat, same_way: true, limit: 0..12.95 mm, at: 0 mm)
+  joint lock_s = prismatic(body.slide_s, plate_s.seat, same_way: true, limit: 0..12.95 mm, at: 12.95 mm)
   joint sn = fixed(body.bed, strap_n.base, same_way: true)
-  joint ss = fixed(body.bed_turned, strap_s.base, same_way: true)
+  joint ss = fixed(body.bed, strap_s.base, same_way: true)
   joint scn = fixed(strap_n.screws, screws_n.under, same_way: true)
   joint scs = fixed(strap_s.screws, screws_s.under, same_way: true)
   joint cn = fixed(body.catch_n, catch_n.base, same_way: true)
   joint cs = fixed(body.catch_n, catch_s.base, same_way: true)
 
   pose both_open = [lock_n: 0 mm, lock_s: 0 mm]
-  pose both_locked = [lock_n: 3.5 mm, lock_s: 3.5 mm]
+  pose both_locked = [lock_n: 12.95 mm, lock_s: 12.95 mm]
 }

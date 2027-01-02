@@ -6,8 +6,9 @@ part "Spring catch" {
   // rough: only its top shows in the video.
   sketch base_plan on xy { leaf = rect(22 mm, 3 mm, center: [-13 mm, 42.1 mm]) }
   leaf = extrude(base_plan, 0.7 mm)
-  sketch curl_plan on xz { curl = circle(d: 4 mm, center: [-4 mm, 2 mm]) - circle(d: 2.8 mm, center: [-4 mm, 2 mm]) - rect(3 mm, 3 mm, center: [-6 mm, 2.2 mm]) }
+  sketch curl_plan on xz { curl = circle(d: 4 mm, center: [-4 mm, 2 mm]) - circle(d: 2.8 mm, center: [-4 mm, 2 mm]) - rect(3 mm, 3 mm, center: [-6 mm, 1.4 mm]) }
   curl = extrude(curl_plan, 3 mm, from: -43.6 mm)
-  leaf_screws = hole(leaf.top, at: [[-15.9 mm, 41.6 mm], [-21.9 mm, 41.6 mm]], d: 1.6 mm)
+  leaf_screws = hole(leaf.top, at: [[-15.9 mm, 41.6 mm], [-21.9 mm, 41.6 mm]], d: 1.6 mm, countersink_d: 2.6 mm)
+  frame screws = axis(leaf_screws, at: leaf.top)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

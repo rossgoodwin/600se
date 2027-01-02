@@ -5,7 +5,7 @@ part "Strap screw" {
   bought
   designation "Shoulder screw, slotted, 5.2 mm head"
   sketch head_plan on xy { head = circle(d: 5.2 mm) }
-  head = extrude(head_plan, 1.6 mm)
+  head = extrude(head_plan, 2.1 mm)
   rim = fillet(edges(head.top, head.sides), 0.4 mm)
   sketch cut_plan on head.top { slit = rect(6 mm, 0.7 mm, turn: 70 deg) }
   slit = cut(cut_plan, depth: 0.7 mm)

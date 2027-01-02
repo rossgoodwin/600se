@@ -17,8 +17,7 @@ part "Body" {
   // rough: heights from video, good to about 1 mm.
   param floor_depth = 3.1 mm in 2..4.5 mm "Camera recess depth"
   param ledge_h = 4.2 mm in 3..6 mm "Ledge above film-back seat"
-  param bed_h = 5.5 mm in 4..7 mm "Lock plate bed above seat"
-  param bar_h = 7.3 mm in 6..9 mm "Side bars above seat"
+  param bar_h = 6.9 mm in 5..8.5 mm "Side bars above seat"
   param rail_h = 5.2 mm in 4..6.5 mm "End rail above seat"
   param rail_t = 1 mm in 0.5..2 mm "Mount rail thickness"
   param ear_x = 63.2 mm in 61..65 mm "Ear reach from center"
@@ -42,7 +41,7 @@ part "Body" {
     outline = slab - rect(length + 10 mm, 2 * bar_y)
   }
   bars = extrude(bar_plan, bar_h + 1 mm)
-  bar_round = fillet(edges(bars.top, bars.sides, convex), 1.2 mm)
+  bar_round = fillet(edges(bars.top, bars.sides, convex), 1.8 mm)
 
   // Lower ledge that guides the edge of the film back.
   sketch ledge_plan on xy(-1 mm) {
@@ -51,16 +50,9 @@ part "Body" {
   }
   ledges = extrude(ledge_plan, ledge_h + 1 mm)
 
-  // Bed for the upper locking plate. It runs out of the left end.
-  sketch bed_n_plan on xy(bar_h) { bed = rect(112 mm, 56 mm - bar_y + 1 mm, center: [46.5 mm - 56 mm, (56 mm + bar_y - 1 mm) / 2]) }
-  bed_n = cut(bed_n_plan, depth: bar_h - bed_h)
-  // Bed for the lower locking plate. It runs out of the right end.
-  sketch bed_s_plan on xy(bar_h) { bed = rect(112 mm, 56 mm - bar_y + 1 mm, center: [56 mm - 46.5 mm, -(56 mm + bar_y - 1 mm) / 2]) }
-  bed_s = cut(bed_s_plan, depth: bar_h - bed_h)
-
   // Holes for the four strap screws.
-  sketch screw_plan on xy(bed_h) {
-    holes = repeat(circle(d: 2.9 mm), at: [[-29.9 mm, 48.2 mm], [31.6 mm, 48.2 mm], [29.9 mm, -48.2 mm], [-31.6 mm, -48.2 mm]])
+  sketch screw_plan on xy(bar_h) {
+    holes = repeat(circle(d: 2.9 mm), at: [[-29.3 mm, 46.7 mm], [32.1 mm, 46.7 mm], [-29.3 mm, -46.7 mm], [32.1 mm, -46.7 mm]])
   }
   strap_screw_holes = cut(screw_plan, depth: 4 mm)
 
@@ -108,15 +100,15 @@ part "Body" {
     e1 = rect(1.2 mm, 72 mm, center: [48.9 mm, -0.7 mm], corner: 0.5 mm)
     e2 = rect(1.2 mm, 72 mm, center: [50.9 mm, -0.7 mm], corner: 0.5 mm)
     e3 = rect(1.2 mm, 72 mm, center: [52.9 mm, -0.7 mm], corner: 0.5 mm)
-    wide = rect(1.7 mm, 77.5 mm, center: [45.3 mm, 0], corner: 0.3 mm)
+    wide = rect(1.7 mm, 77.5 mm, center: [45.3 mm, 0])
     w1 = rect(1.1 mm, 59 mm, center: [-45.3 mm, 0], corner: 0.4 mm)
     w2 = rect(1.1 mm, 59 mm, center: [-43.3 mm, 0], corner: 0.4 mm)
   }
   light_grooves = cut(groove_plan, depth: 0.5 mm)
   // Deeper slots beside the opening and the end rail.
   sketch slot_plan on xy {
-    east = rect(1.6 mm, 78 mm, center: [43.5 mm, 0])
-    west = rect(1.0 mm, 78 mm, center: [-55.8 mm, 0])
+    east = rect(1.75 mm, 77.5 mm, center: [43.575 mm, 0])
+    west = rect(1.2 mm, 78 mm, center: [-55.75 mm, 0])
   }
   deep_slots = cut(slot_plan, depth: 1 mm)
   // Shallow beds for the felt.
@@ -172,12 +164,13 @@ part "Body" {
   frame button_b = place(origin: [59.3 mm, -6.8 mm, well_z], z: [0, 0, -1], x: [1, 0, 0])
   frame button_c = place(origin: [-59.3 mm, 6.8 mm, well_z], z: [0, 0, -1], x: [1, 0, 0])
   frame button_d = place(origin: [-59.3 mm, -6.8 mm, well_z], z: [0, 0, -1], x: [1, 0, 0])
-  // The plates close by moving inward about 3.4 and along by about 1.
-  frame slide_n = place(origin: [0, 0, bed_h], z: [1 mm / 3.54 mm, -3.4 mm / 3.54 mm, 0], x: [0, 0, 1])
-  frame slide_s = place(origin: [0, 0, bed_h], z: [-1 mm / 3.54 mm, 3.4 mm / 3.54 mm, 0], x: [0, 0, 1])
-  frame bed = place(origin: [0, 0, bed_h], z: [0, 0, 1], x: [1, 0, 0])
-  frame bed_turned = place(origin: [0, 0, bed_h], z: [0, 0, 1], x: [-1, 0, 0])
+  // The plates slide 12.5 along the bar, and their slanted slots draw the teeth in by 3.4.
+  frame slide_n = place(origin: [0, 0, bar_h], z: [12.5, -3.4, 0], x: [0, 0, 1])
+  frame slide_s = place(origin: [0, 0, bar_h], z: [12.5, 3.4, 0], x: [0, 0, 1])
+  frame bed = place(origin: [0, 0, bar_h], z: [0, 0, 1], x: [1, 0, 0])
   frame catch_n = place(origin: [0, 0, ledge_h - 0.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame end_screws = axis(end_rail_screws, at: end_rail.top)
+  frame ear_seats = axis(ear_screws, at: plate.top.near([57 mm, 0, 0]))
   frame felt_n = place(origin: [-3.4 mm, 34.6 mm, -0.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame felt_s = place(origin: [-3.4 mm, -34.6 mm, -0.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame felt_w = place(origin: [-54 mm, 0, -0.5 mm], z: [0, 0, 1], x: [0, 1, 0])
